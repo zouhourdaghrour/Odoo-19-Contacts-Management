@@ -1,0 +1,93 @@
+{
+  "info": {
+    "name": "mon_module - API Contacts",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8069"
+    },
+    {
+      "key": "api_key",
+      "value": "COLLER_VOTRE_CLE_API"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET /api/contacts",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{api_key}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/contacts",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "contacts"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /api/contacts/1",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{api_key}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/contacts/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "contacts",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "POST /api/contacts",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{api_key}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/contacts",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "contacts"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Nour Ben Ali\",\n  \"phone\": \"+216 20 000 000\",\n  \"email\": \"nour@example.com\",\n  \"company\": \"ISSAT\",\n  \"category_id\": 1,\n  \"related_contact_ids\": [\n    1\n  ]\n}"
+        }
+      }
+    }
+  ]
+}

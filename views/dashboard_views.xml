@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Recherche et filtres des contacts (étape 6.A) -->
+    <record id="view_contact_search" model="ir.ui.view">
+        <field name="name">mon_module.contact.search</field>
+        <field name="model">mon_module.contact</field>
+        <field name="arch" type="xml">
+            <search string="Rechercher des contacts">
+                <field name="name" string="Contact"
+                       filter_domain="['|', '|', '|', ('name', 'ilike', self), ('email', 'ilike', self), ('phone', 'ilike', self), ('company', 'ilike', self)]"/>
+                <field name="category_id"/>
+                <field name="company"/>
+                <field name="related_contact_ids"/>
+                <filter name="filter_has_category" string="Avec catégorie" domain="[('category_id', '!=', False)]"/>
+                <filter name="filter_no_category" string="Sans catégorie" domain="[('category_id', '=', False)]"/>
+                <separator/>
+                <filter name="filter_has_related" string="Avec contacts liés" domain="[('related_contact_ids', '!=', False)]"/>
+                <group>
+                    <filter name="group_by_category" string="Catégorie" context="{'group_by': 'category_id'}"/>
+                    <filter name="group_by_company" string="Société" context="{'group_by': 'company'}"/>
+                </group>
+                <searchpanel>
+                    <field name="category_id" string="Catégories" icon="fa-folder-open"
+                           select="multi" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <!-- Tableau de bord Kanban des catégories (étape 6.B) -->
+    <record id="view_category_kanban" model="ir.ui.view">
+        <field name="name">mon_module.category.kanban</field>
+        <field name="model">mon_module.category</field>
+        <field name="arch" type="xml">
+            <kanban string="Tableau de bord des catégories">
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <field name="name" class="fw-bold fs-4"/>
+                            <span class="badge rounded-pill text-bg-primary" title="Nombre de contacts">
+                                <field name="contact_count"/>
+                            </span>
+                        </div>
+                        <field name="description" class="text-muted mt-2"/>
+                        <footer class="pt-2">
+                            <button name="action_view_contacts" type="object" class="btn btn-sm btn-primary">
+                                Voir les contacts
+                            </button>
+                            <button name="action_export_pdf" type="object" class="btn btn-sm btn-secondary">
+                                Exporter PDF
+                            </button>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_categories_dashboard" model="ir.actions.act_window">
+        <field name="name">Tableau de bord</field>
+        <field name="res_model">mon_module.category</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Créez votre première catégorie</p>
+            <p>Chaque carte affiche une catégorie et le nombre de contacts associés.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_categories_dashboard" name="Tableau de bord"
+              parent="menu_contact_root" action="action_categories_dashboard"
+              sequence="30" groups="base.group_user"/>
+</odoo>

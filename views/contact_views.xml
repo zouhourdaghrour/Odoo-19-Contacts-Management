@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_contact_list" model="ir.ui.view">
+        <field name="name">mon_module.contact.list</field>
+        <field name="model">mon_module.contact</field>
+        <field name="arch" type="xml">
+            <list string="Contacts">
+                <header>
+                    <button name="%(action_report_contacts)d" type="action" string="Exporter PDF" class="btn-primary"/>
+                </header>
+                <field name="name"/>
+                <field name="phone"/>
+                <field name="email"/>
+                <field name="company"/>
+                <field name="category_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_contact_form" model="ir.ui.view">
+        <field name="name">mon_module.contact.form</field>
+        <field name="model">mon_module.contact</field>
+        <field name="arch" type="xml">
+            <form string="Contact"><sheet><group>
+                <field name="name"/>
+                <field name="phone"/>
+                <field name="email"/>
+                <field name="company"/>
+                <field name="category_id"/>
+                <field name="related_contact_ids" widget="many2many_tags" domain="[('id', '!=', id)]"/>
+            </group></sheet></form>
+        </field>
+    </record>
+    <record id="action_contacts" model="ir.actions.act_window">
+        <field name="name">Contacts</field>
+        <field name="res_model">mon_module.contact</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_contact_root" name="Gestion des contacts" sequence="10" groups="base.group_user"/>
+    <menuitem id="menu_contact" name="Contacts" parent="menu_contact_root" action="action_contacts" sequence="10" groups="base.group_user"/>
+</odoo>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="action_report_contacts" model="ir.actions.report">
+        <field name="name">Liste des contacts</field>
+        <field name="model">mon_module.contact</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">mon_module.report_contacts_document</field>
+        <field name="report_file">mon_module.report_contacts_document</field>
+        <field name="binding_model_id" ref="model_mon_module_contact"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_contacts_document">
+        <t t-call="web.html_container"><t t-call="web.external_layout"><div class="page">
+            <h2>Liste des contacts</h2>
+            <table class="table table-sm table-bordered"><thead><tr>
+                <th>Nom</th><th>Téléphone</th><th>Email</th><th>Société</th><th>Catégorie</th><th>Contacts liés</th>
+            </tr></thead><tbody>
+                <tr t-foreach="docs" t-as="contact">
+                    <td><span t-field="contact.name"/></td><td><span t-field="contact.phone"/></td>
+                    <td><span t-field="contact.email"/></td><td><span t-field="contact.company"/></td>
+                    <td><span t-field="contact.category_id.name"/></td>
+                    <td><span t-out="', '.join(contact.related_contact_ids.mapped('name'))"/></td>
+                </tr>
+            </tbody></table>
+        </div></t></t>
+    </template>
+
+    <!-- Rapport par catégorie : une section par catégorie sélectionnée -->
+    <record id="action_report_categories" model="ir.actions.report">
+        <field name="name">Contacts par catégorie</field>
+        <field name="model">mon_module.category</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">mon_module.report_categories_document</field>
+        <field name="report_file">mon_module.report_categories_document</field>
+        <field name="binding_model_id" ref="model_mon_module_category"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_categories_document">
+        <t t-call="web.html_container"><t t-call="web.external_layout"><div class="page">
+            <t t-foreach="docs" t-as="category">
+                <div t-att-style="'page-break-before: always;' if not category_first else ''">
+                    <h2>Catégorie : <span t-field="category.name"/></h2>
+                    <p t-if="category.description"><span t-field="category.description"/></p>
+                    <p><strong>Nombre de contacts : </strong><span t-out="len(category.contact_ids)"/></p>
+                    <table t-if="category.contact_ids" class="table table-sm table-bordered"><thead><tr>
+                        <th>Nom</th><th>Téléphone</th><th>Email</th><th>Société</th><th>Contacts liés</th>
+                    </tr></thead><tbody>
+                        <tr t-foreach="category.contact_ids" t-as="contact">
+                            <td><span t-field="contact.name"/></td><td><span t-field="contact.phone"/></td>
+                            <td><span t-field="contact.email"/></td><td><span t-field="contact.company"/></td>
+                            <td><span t-out="', '.join(contact.related_contact_ids.mapped('name'))"/></td>
+                        </tr>
+                    </tbody></table>
+                    <p t-else="" class="text-muted">Aucun contact dans cette catégorie.</p>
+                </div>
+            </t>
+        </div></t></t>
+    </template>
+</odoo>

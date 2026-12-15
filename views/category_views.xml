@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_category_list" model="ir.ui.view">
+        <field name="name">mon_module.category.list</field>
+        <field name="model">mon_module.category</field>
+        <field name="arch" type="xml"><list string="Liste des catégories"><header><button name="action_export_pdf" type="object" string="Exporter PDF" class="btn-primary"/></header><field name="name"/><field name="description"/><field name="contact_count"/></list></field>
+    </record>
+    <record id="view_category_form" model="ir.ui.view">
+        <field name="name">mon_module.category.form</field>
+        <field name="model">mon_module.category</field>
+        <field name="arch" type="xml"><form string="Catégorie">
+            <header>
+                <button name="action_export_pdf" type="object" string="Exporter PDF" class="btn-primary"/>
+            </header>
+            <sheet>
+            <div class="oe_button_box" name="button_box">
+                <button name="action_view_contacts" type="object" class="oe_stat_button" icon="fa-address-book-o">
+                    <field name="contact_count" widget="statinfo" string="Contacts"/>
+                </button>
+            </div>
+            <group><field name="name"/><field name="description"/></group></sheet></form></field>
+    </record>
+    <record id="action_categories" model="ir.actions.act_window">
+        <field name="name">Catégories</field><field name="res_model">mon_module.category</field><field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_categories" name="Catégories" parent="menu_contact_root" action="action_categories" sequence="20" groups="base.group_user"/>
+</odoo>

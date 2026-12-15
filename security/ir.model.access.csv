@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mon_module_contact_user,access.mon_module.contact.user,model_mon_module_contact,base.group_user,1,0,0,0
+access_category,access.category,model_mon_module_category,base.group_user,1,0,0,0
+access_mon_module_contact_manager,access.mon_module.contact.manager,model_mon_module_contact,group_contact_manager,1,1,1,0
+access_mon_module_category_manager,access.mon_module.category.manager,model_mon_module_category,group_contact_manager,1,1,1,0
+access_mon_module_contact_admin,access.mon_module.contact.admin,model_mon_module_contact,group_contact_admin,1,1,1,1
+access_mon_module_category_admin,access.mon_module.category.admin,model_mon_module_category,group_contact_admin,1,1,1,1
